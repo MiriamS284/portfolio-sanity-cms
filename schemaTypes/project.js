@@ -4,33 +4,83 @@ export default {
   type: 'document',
 
   fields: [
+    // ─── TITLE (DE/EN) ───
     {
       name: 'title',
       title: 'Project Title',
-      type: 'string',
+      type: 'object',
+      fields: [
+        {
+          name: 'de',
+          title: 'Deutsch',
+          type: 'string',
+          validation: (Rule) => Rule.required(),
+        },
+        {
+          name: 'en',
+          title: 'English',
+          type: 'string',
+          validation: (Rule) => Rule.required(),
+        },
+      ],
       validation: (Rule) => Rule.required(),
     },
+
     {
       name: 'slug',
       title: 'Slug',
       type: 'slug',
       options: {
-        source: 'title',
+        source: 'title.de',
         maxLength: 96,
       },
       validation: (Rule) => Rule.required(),
     },
+
     {
       name: 'tagline',
       title: 'Tagline',
-      type: 'string',
-      description: 'Short one-liner about the project (max 80 characters)',
-      validation: (Rule) => Rule.max(80),
+      type: 'object',
+      description: 'Short one-liner (max 80 characters)',
+      fields: [
+        {
+          name: 'de',
+          title: 'Deutsch',
+          type: 'string',
+          validation: (Rule) => Rule.max(80),
+        },
+        {
+          name: 'en',
+          title: 'English',
+          type: 'string',
+          validation: (Rule) => Rule.max(80),
+        },
+      ],
     },
+
+    // ─── MEDIA ASSETS ───
     {
-      name: 'coverImage',
-      title: 'Cover Image',
+      name: 'mediaType',
+      title: 'Primary Media Type',
+      type: 'string',
+      description: 'What to show on project cards?',
+      options: {
+        list: [
+          {title: '🎨 Logo Only', value: 'logo'},
+          {title: '📸 Screenshot', value: 'screenshot'},
+          {title: '🎬 Demo GIF', value: 'gif'},
+          {title: '🖼️ Logo + Screenshot', value: 'logo-screenshot'},
+          {title: '📝 Text/Code', value: 'text'},
+        ],
+      },
+      initialValue: 'screenshot',
+    },
+
+    {
+      name: 'logo',
+      title: 'Project Logo',
       type: 'image',
+      description: 'Brand logo or project icon',
       options: {
         hotspot: true,
       },
@@ -38,13 +88,68 @@ export default {
         {
           name: 'alt',
           title: 'Alt Text',
-          type: 'string',
+          type: 'object',
+          fields: [
+            {name: 'de', title: 'Deutsch', type: 'string'},
+            {name: 'en', title: 'English', type: 'string'},
+          ],
         },
       ],
     },
+
+    {
+      name: 'coverImage',
+      title: 'Cover Image / Screenshot',
+      type: 'image',
+      description: 'Main project screenshot',
+      options: {
+        hotspot: true,
+      },
+      fields: [
+        {
+          name: 'alt',
+          title: 'Alt Text',
+          type: 'object',
+          fields: [
+            {name: 'de', title: 'Deutsch', type: 'string'},
+            {name: 'en', title: 'English', type: 'string'},
+          ],
+        },
+      ],
+    },
+
+    {
+      name: 'demoGif',
+      title: 'Demo GIF',
+      type: 'image',
+      description: 'Animated GIF showing project in action',
+      options: {
+        accept: 'image/gif',
+      },
+    },
+
+    {
+      name: 'videoDemo',
+      title: 'Video Demo',
+      type: 'object',
+      fields: [
+        {
+          name: 'url',
+          title: 'Video URL',
+          type: 'url',
+          description: 'YouTube, Vimeo, or Loom',
+        },
+        {
+          name: 'thumbnail',
+          title: 'Custom Thumbnail',
+          type: 'image',
+        },
+      ],
+    },
+
     {
       name: 'images',
-      title: 'Project Images',
+      title: 'Gallery',
       type: 'array',
       of: [
         {
@@ -54,35 +159,58 @@ export default {
             {
               name: 'alt',
               title: 'Alt Text',
-              type: 'string',
+              type: 'object',
+              fields: [
+                {name: 'de', title: 'Deutsch', type: 'string'},
+                {name: 'en', title: 'English', type: 'string'},
+              ],
             },
             {
               name: 'caption',
               title: 'Caption',
-              type: 'string',
+              type: 'object',
+              fields: [
+                {name: 'de', title: 'Deutsch', type: 'string'},
+                {name: 'en', title: 'English', type: 'string'},
+              ],
             },
           ],
         },
       ],
-      description: 'Screenshots, mockups, or other project images',
+      description: 'Additional screenshots & mockups',
     },
+
+    // ─── CONTENT ───
     {
       name: 'description',
       title: 'Description',
-      type: 'array',
-      of: [{type: 'block'}],
-      description: 'Detailed project description with rich text',
+      type: 'object',
+      fields: [
+        {
+          name: 'de',
+          title: 'Deutsch',
+          type: 'array',
+          of: [{type: 'block'}],
+        },
+        {
+          name: 'en',
+          title: 'English',
+          type: 'array',
+          of: [{type: 'block'}],
+        },
+      ],
     },
+
     {
       name: 'technologies',
-      title: 'Technologies Used',
+      title: 'Technologies',
       type: 'array',
       of: [{type: 'string'}],
       options: {
-        layout: 'tags', // Zeigt sie als Tags an
+        layout: 'tags',
       },
-      description: 'e.g. React, Next.js, Supabase, Tailwind CSS',
     },
+
     {
       name: 'projectType',
       title: 'Project Type',
@@ -98,24 +226,34 @@ export default {
         ],
       },
     },
+
     {
       name: 'role',
       title: 'Your Role',
-      type: 'string',
-      description: 'e.g. Full-Stack Developer, Frontend Developer',
+      type: 'object',
+      fields: [
+        {name: 'de', title: 'Deutsch', type: 'string'},
+        {name: 'en', title: 'English', type: 'string'},
+      ],
     },
+
     {
       name: 'duration',
       title: 'Duration',
       type: 'string',
       description: 'e.g. 3 months, 2 weeks',
     },
+
     {
       name: 'teamSize',
       title: 'Team Size',
-      type: 'string',
-      description: 'e.g. Solo project, Team of 4',
+      type: 'object',
+      fields: [
+        {name: 'de', title: 'Deutsch', type: 'string'},
+        {name: 'en', title: 'English', type: 'string'},
+      ],
     },
+
     {
       name: 'features',
       title: 'Key Features',
@@ -127,61 +265,104 @@ export default {
             {
               name: 'feature',
               title: 'Feature',
-              type: 'string',
+              type: 'object',
+              fields: [
+                {name: 'de', title: 'Deutsch', type: 'string'},
+                {name: 'en', title: 'English', type: 'string'},
+              ],
             },
             {
               name: 'description',
               title: 'Description',
-              type: 'text',
-              rows: 2,
+              type: 'object',
+              fields: [
+                {name: 'de', title: 'Deutsch', type: 'text', rows: 2},
+                {name: 'en', title: 'English', type: 'text', rows: 2},
+              ],
             },
           ],
           preview: {
             select: {
-              title: 'feature',
-              subtitle: 'description',
+              titleDe: 'feature.de',
+              titleEn: 'feature.en',
+            },
+            prepare({titleDe, titleEn}) {
+              return {
+                title: titleDe || titleEn || 'Feature',
+              }
             },
           },
         },
       ],
     },
+
     {
       name: 'challenges',
       title: 'Challenges & Solutions',
-      type: 'array',
-      of: [{type: 'block'}],
-      description: 'What challenges did you face and how did you solve them?',
-    },
-    {
-      name: 'links',
-      title: 'Project Links',
       type: 'object',
       fields: [
         {
-          name: 'live',
-          title: 'Live URL',
-          type: 'url',
-          description: 'Link to the live project',
+          name: 'de',
+          title: 'Deutsch',
+          type: 'array',
+          of: [{type: 'block'}],
         },
         {
-          name: 'github',
-          title: 'GitHub URL',
-          type: 'url',
-          description: 'Link to the GitHub repository',
-        },
-        {
-          name: 'demo',
-          title: 'Demo Video URL',
-          type: 'url',
-          description: 'Link to a demo video (YouTube, Loom, etc.)',
+          name: 'en',
+          title: 'English',
+          type: 'array',
+          of: [{type: 'block'}],
         },
       ],
     },
+
+    {
+      name: 'learnings',
+      title: 'Key Learnings',
+      type: 'object',
+      fields: [
+        {
+          name: 'de',
+          title: 'Deutsch',
+          type: 'array',
+          of: [{type: 'string'}],
+        },
+        {
+          name: 'en',
+          title: 'English',
+          type: 'array',
+          of: [{type: 'string'}],
+        },
+      ],
+    },
+
+    {
+      name: 'results',
+      title: 'Results',
+      type: 'object',
+      fields: [
+        {name: 'de', title: 'Deutsch', type: 'text', rows: 3},
+        {name: 'en', title: 'English', type: 'text', rows: 3},
+      ],
+    },
+
+    // ─── LINKS ───
+    {
+      name: 'links',
+      title: 'Links',
+      type: 'object',
+      fields: [
+        {name: 'live', title: 'Live URL', type: 'url'},
+        {name: 'github', title: 'GitHub', type: 'url'},
+        {name: 'demo', title: 'Demo Video', type: 'url'},
+      ],
+    },
+
+    // ─── META ───
     {
       name: 'featured',
-      title: 'Featured Project',
+      title: 'Featured',
       type: 'boolean',
-      description: 'Show this project prominently on your portfolio',
       initialValue: false,
     },
     {
@@ -200,45 +381,55 @@ export default {
     },
     {
       name: 'completedAt',
-      title: 'Completed At',
+      title: 'Completed',
       type: 'date',
-      description: 'When was this project completed?',
+    },
+    {
+      name: 'year',
+      title: 'Year',
+      type: 'number',
     },
     {
       name: 'order',
-      title: 'Display Order',
+      title: 'Order',
       type: 'number',
-      description: 'Lower numbers appear first (0, 1, 2, ...)',
       initialValue: 0,
     },
   ],
 
   preview: {
     select: {
-      title: 'title',
-      subtitle: 'tagline',
-      media: 'coverImage',
+      titleDe: 'title.de',
+      titleEn: 'title.en',
+      media: 'logo',
+      coverImage: 'coverImage',
       featured: 'featured',
+      mediaType: 'mediaType',
     },
-    prepare(selection) {
-      const {title, subtitle, featured} = selection
+    prepare({titleDe, titleEn, media, coverImage, featured, mediaType}) {
+      const title = titleDe || titleEn
+      const displayMedia = media || coverImage
       return {
         title: featured ? `⭐ ${title}` : title,
-        subtitle: subtitle,
+        subtitle: mediaType,
+        media: displayMedia,
       }
     },
   },
 
   orderings: [
     {
-      title: 'Display Order',
-      name: 'orderAsc',
-      by: [{field: 'order', direction: 'asc'}],
+      title: 'Featured First',
+      name: 'featuredFirst',
+      by: [
+        {field: 'featured', direction: 'desc'},
+        {field: 'order', direction: 'asc'},
+      ],
     },
     {
-      title: 'Completion Date, New',
-      name: 'completedAtDesc',
-      by: [{field: 'completedAt', direction: 'desc'}],
+      title: 'Order',
+      name: 'orderAsc',
+      by: [{field: 'order', direction: 'asc'}],
     },
   ],
 }
