@@ -58,6 +58,65 @@ export default {
       ],
     },
 
+    // ─── PROBLEM & SOLUTION ───
+    {
+      name: 'problem',
+      title: 'Problem',
+      type: 'object',
+      description: 'What problem does this project solve? (for cards)',
+      fields: [
+        {
+          name: 'de',
+          title: 'Deutsch',
+          type: 'text',
+          rows: 3,
+          validation: (Rule) => Rule.max(200),
+        },
+        {
+          name: 'en',
+          title: 'English',
+          type: 'text',
+          rows: 3,
+          validation: (Rule) => Rule.max(200),
+        },
+      ],
+    },
+    {
+      name: 'solution',
+      title: 'Solution',
+      type: 'object',
+      description: 'How does this project solve it? (for cards)',
+      fields: [
+        {
+          name: 'de',
+          title: 'Deutsch',
+          type: 'text',
+          rows: 3,
+          validation: (Rule) => Rule.max(200),
+        },
+        {
+          name: 'en',
+          title: 'English',
+          type: 'text',
+          rows: 3,
+          validation: (Rule) => Rule.max(200),
+        },
+      ],
+    },
+
+    // ─── TECH STACK (SHORT) ───
+    {
+      name: 'stack',
+      title: 'Tech Stack (Short)',
+      type: 'array',
+      of: [{type: 'string'}],
+      description: 'Short list for cards (max 5, e.g. Next.js, TypeScript)',
+      options: {
+        layout: 'tags',
+      },
+      validation: (Rule) => Rule.max(5),
+    },
+
     // ─── MEDIA ASSETS ───
     {
       name: 'mediaType',
@@ -371,13 +430,12 @@ export default {
       type: 'string',
       options: {
         list: [
-          {title: 'Completed', value: 'completed'},
-          {title: 'In Progress', value: 'in-progress'},
-          {title: 'Maintained', value: 'maintained'},
+          {title: 'Production (Live)', value: 'prod'},
+          {title: 'Development (WIP)', value: 'dev'},
           {title: 'Archived', value: 'archived'},
         ],
       },
-      initialValue: 'completed',
+      initialValue: 'dev',
     },
     {
       name: 'completedAt',

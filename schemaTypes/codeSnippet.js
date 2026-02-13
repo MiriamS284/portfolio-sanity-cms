@@ -66,7 +66,7 @@ export default {
     {
       name: 'code',
       title: 'Code',
-      type: 'code', // ← SPEZIELLER TYPE! Für Code mit Syntax Highlighting
+      type: 'code',
       options: {
         language: 'javascript',
         languageAlternatives: [
@@ -76,7 +76,7 @@ export default {
           {title: 'CSS', value: 'css'},
           {title: 'HTML', value: 'html'},
         ],
-        withFilename: true, // Du kannst einen Dateinamen angeben!
+        withFilename: true,
       },
       validation: (Rule) => Rule.required(),
     },
@@ -163,7 +163,6 @@ export default {
     prepare(selection) {
       const {title, language, featured, category} = selection
 
-      // Language Emojis für bessere Übersicht!
       const languageEmoji = {
         javascript: '🟨 JS',
         typescript: '🔷 TS',
