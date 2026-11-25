@@ -70,10 +70,11 @@ export default {
       ],
     },
 
-    // ─── CATEGORIES ───
+    // ─── LEISTUNGSBEREICHE (Referenzen auf category) ───
     {
       name: 'categories',
-      title: 'Categories',
+      title: 'Leistungsbereiche',
+      description: 'Zu welchen Leistungsbereichen gehört diese Case Study?',
       type: 'array',
       of: [
         {

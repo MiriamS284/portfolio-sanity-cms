@@ -6,9 +6,15 @@ export default {
   fields: [
     {
       name: 'title',
-      title: 'Title',
+      title: 'Titel (Deutsch)',
       type: 'string',
       validation: (Rule) => Rule.required(),
+    },
+    {
+      name: 'titleEn',
+      title: 'Title (English)',
+      type: 'string',
+      description: 'Englischer Titel für die EN-Seite. Leer = deutscher Titel wird angezeigt.',
     },
     {
       name: 'slug',
