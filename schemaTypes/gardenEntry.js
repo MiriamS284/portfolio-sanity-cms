@@ -4,9 +4,16 @@ export default {
   type: 'document',
 
   fields: [
+    // ═══ TITEL ═══
     {
-      name: 'title',
-      title: 'Title',
+      name: 'title_de',
+      title: 'Title (Deutsch)',
+      type: 'string',
+      validation: (Rule) => Rule.required().max(100),
+    },
+    {
+      name: 'title_en',
+      title: 'Title (English)',
       type: 'string',
       validation: (Rule) => Rule.required().max(100),
     },
@@ -15,7 +22,7 @@ export default {
       title: 'Slug',
       type: 'slug',
       options: {
-        source: 'title',
+        source: 'title_en', // Slug basiert auf englischem Titel
         maxLength: 96,
       },
       validation: (Rule) => Rule.required(),
@@ -32,45 +39,26 @@ export default {
       name: 'mainImage',
       title: 'Main Image',
       type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          title: 'Alt Text',
-          type: 'string',
-        },
-      ],
+      options: {hotspot: true},
+      fields: [{name: 'alt', title: 'Alt Text', type: 'string'}],
     },
     {
       name: 'categories',
       title: 'Topics',
       type: 'array',
       of: [{type: 'reference', to: {type: 'category'}}],
-      description: 'Thematische Kategorien',
     },
 
     // ═══ GARDEN-SPEZIFISCH ═══
-
     {
       name: 'growthStage',
       title: 'Growth Stage',
       type: 'string',
       options: {
         list: [
-          {
-            title: '🌱 Seedling - Neue Idee, Rohnotiz',
-            value: 'seedling',
-          },
-          {
-            title: '🌿 Budding - In Entwicklung, wird gepflegt',
-            value: 'budding',
-          },
-          {
-            title: '🌳 Evergreen - Ausgereift & etabliert',
-            value: 'evergreen',
-          },
+          {title: '🌱 Seedling', value: 'seedling'},
+          {title: '🌿 Budding', value: 'budding'},
+          {title: '🌳 Evergreen', value: 'evergreen'},
         ],
         layout: 'radio',
       },
@@ -81,40 +69,38 @@ export default {
       name: 'plantedAt',
       title: 'Planted At',
       type: 'datetime',
-      description: 'Wann wurde diese Idee gepflanzt?',
       initialValue: () => new Date().toISOString(),
     },
     {
       name: 'lastTended',
       title: 'Last Tended',
       type: 'datetime',
-      description: 'Wann wurde dieser Eintrag zuletzt gepflegt/aktualisiert?',
     },
     {
       name: 'connectedNotes',
       title: 'Connected Notes',
       type: 'array',
-      of: [
-        {
-          type: 'reference',
-          to: [{type: 'gardenEntry'}],
-        },
-      ],
-      description: 'Vernetze verwandte Gedanken & Ideen',
+      of: [{type: 'reference', to: [{type: 'gardenEntry'}]}],
     },
 
-    // ═══ STANDARD FELDER ═══
-
+    // ═══ EXCERPT ═══
     {
-      name: 'excerpt',
-      title: 'Excerpt',
+      name: 'excerpt_de',
+      title: 'Excerpt (Deutsch)',
       type: 'text',
       rows: 3,
-      description: 'Kurze Zusammenfassung (150-200 Zeichen)',
     },
     {
-      name: 'body',
-      title: 'Body',
+      name: 'excerpt_en',
+      title: 'Excerpt (English)',
+      type: 'text',
+      rows: 3,
+    },
+
+    // ═══ BODY ═══
+    {
+      name: 'body_de',
+      title: 'Body (Deutsch)',
       type: 'array',
       of: [
         {
@@ -156,43 +142,74 @@ export default {
       ],
     },
     {
+      name: 'body_en',
+      title: 'Body (English)',
+      type: 'array',
+      of: [
+        {
+          type: 'block',
+          styles: [
+            {title: 'Normal', value: 'normal'},
+            {title: 'H2', value: 'h2'},
+            {title: 'H3', value: 'h3'},
+            {title: 'Quote', value: 'blockquote'},
+          ],
+          lists: [
+            {title: 'Bullet', value: 'bullet'},
+            {title: 'Numbered', value: 'number'},
+          ],
+          marks: {
+            decorators: [
+              {title: 'Strong', value: 'strong'},
+              {title: 'Emphasis', value: 'em'},
+              {title: 'Code', value: 'code'},
+            ],
+            annotations: [
+              {
+                name: 'link',
+                type: 'object',
+                title: 'URL',
+                fields: [{name: 'href', type: 'url', title: 'URL'}],
+              },
+            ],
+          },
+        },
+        {
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            {name: 'alt', type: 'string', title: 'Alt Text'},
+            {name: 'caption', type: 'string', title: 'Caption'},
+          ],
+        },
+      ],
+    },
+
+    // ═══ SEO ═══
+    {
       name: 'seo',
       title: 'SEO Settings',
       type: 'object',
       fields: [
-        {
-          name: 'metaTitle',
-          title: 'Meta Title',
-          type: 'string',
-        },
-        {
-          name: 'metaDescription',
-          title: 'Meta Description',
-          type: 'text',
-          rows: 3,
-        },
+        {name: 'metaTitle_de', title: 'Meta Title (DE)', type: 'string'},
+        {name: 'metaTitle_en', title: 'Meta Title (EN)', type: 'string'},
+        {name: 'metaDescription_de', title: 'Meta Description (DE)', type: 'text', rows: 3},
+        {name: 'metaDescription_en', title: 'Meta Description (EN)', type: 'text', rows: 3},
       ],
-      options: {
-        collapsible: true,
-        collapsed: true,
-      },
+      options: {collapsible: true, collapsed: true},
     },
   ],
 
   preview: {
     select: {
-      title: 'title',
+      title: 'title_en',
       growthStage: 'growthStage',
       author: 'author.name',
       media: 'mainImage',
     },
     prepare(selection) {
       const {title, growthStage, author} = selection
-      const stageEmoji = {
-        seedling: '🌱',
-        budding: '🌿',
-        evergreen: '🌳',
-      }
+      const stageEmoji = {seedling: '🌱', budding: '🌿', evergreen: '🌳'}
       return {
         title: `${stageEmoji[growthStage] || '🌱'} ${title}`,
         subtitle: author && `by ${author}`,
