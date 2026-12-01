@@ -417,6 +417,15 @@ export default {
       ],
     },
 
+    // ─── CASE STUDY ───
+    {
+      name: 'caseStudy',
+      title: 'Case Study',
+      type: 'reference',
+      to: [{type: 'blogPost'}],
+      description: 'Ausführliche Case Study zu diesem Projekt (wird auf der Projektseite verlinkt)',
+    },
+
     // ─── META ───
     {
       name: 'featured',
