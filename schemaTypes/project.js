@@ -261,9 +261,32 @@ export default {
     },
 
     {
+      name: 'architecture',
+      title: 'Architektur',
+      type: 'object',
+      description: 'Eine Zeile zur Architektur, wird auf der Referenzseite angezeigt',
+      fields: [
+        {name: 'de', title: 'Deutsch', type: 'string', validation: (Rule) => Rule.max(160)},
+        {name: 'en', title: 'English', type: 'string', validation: (Rule) => Rule.max(160)},
+      ],
+    },
+
+    {
+      name: 'highlights',
+      title: 'Technische Umsetzung',
+      type: 'object',
+      description: '3–6 Punkte in verständlicher Sprache, werden auf der Referenzseite angezeigt',
+      fields: [
+        {name: 'de', title: 'Deutsch', type: 'array', of: [{type: 'string'}], validation: (Rule) => Rule.max(6)},
+        {name: 'en', title: 'English', type: 'array', of: [{type: 'string'}], validation: (Rule) => Rule.max(6)},
+      ],
+    },
+
+    {
       name: 'technologies',
-      title: 'Technologies',
+      title: 'Technologies (intern)',
       type: 'array',
+      description: 'Vollständige Technikliste, wird nicht mehr angezeigt',
       of: [{type: 'string'}],
       options: {
         layout: 'tags',
